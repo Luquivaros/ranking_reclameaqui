@@ -33,24 +33,11 @@ interface MonthDataPoint {
 
 export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
   const [isExpanded, setIsExpanded] = useState(true);
-  const [selectedMonthId, setSelectedMonthId] = useState<string>('2026-09');
+  const [selectedMonthId, setSelectedMonthId] = useState<string>('2026-10');
 
   const isNovare = data.companyName.toLowerCase().includes('novare');
 
   const points: MonthDataPoint[] = isNovare ? [
-    {
-      id: '2026-04',
-      monthShort: 'Abr',
-      monthFull: 'Abril / 2026',
-      reputationType: 'sem_reputacao',
-      reputationLabel: 'Sem reputação',
-      reputationColorText: 'text-slate-500',
-      reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
-      scoreText: 'Sem reputação',
-      complaintsText: '0 reclamações recebidas',
-      x: 80,
-      y: 190,
-    },
     {
       id: '2026-05',
       monthShort: 'Mai',
@@ -61,7 +48,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: 'Sem reputação',
       complaintsText: '2 reclamações recebidas · 1 resolvida · 0 voltariam',
-      x: 230,
+      x: 80,
       y: 190,
     },
     {
@@ -74,7 +61,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '8,8 / 10',
       complaintsText: '8 reclamações recebidas · 7 resolvidas · 7 voltariam',
-      x: 390,
+      x: 230,
       y: 65,
     },
     {
@@ -87,7 +74,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '8,8 / 10',
       complaintsText: '3 reclamações recebidas · 2 resolvidas · 2 voltariam',
-      x: 550,
+      x: 390,
       y: 65,
     },
     {
@@ -100,7 +87,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '8,8 / 10',
       complaintsText: '4 reclamações recebidas · 2 resolvidas · 2 voltariam',
-      x: 710,
+      x: 550,
       y: 65,
     },
     {
@@ -113,23 +100,23 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '8,9 / 10',
       complaintsText: '7 reclamações recebidas · 6 resolvidas · 4 voltariam',
-      x: 855,
+      x: 710,
       y: 60,
     },
-  ] : [
     {
-      id: '2026-04',
-      monthShort: 'Abr',
-      monthFull: 'Abril / 2026',
-      reputationType: 'ruim',
-      reputationLabel: 'Ruim',
-      reputationColorText: 'text-[#DC2626]',
+      id: '2026-10',
+      monthShort: 'Out',
+      monthFull: 'Outubro / 2026',
+      reputationType: 'otimo',
+      reputationLabel: 'Ótimo',
+      reputationColorText: 'text-[#16A34A]',
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
-      scoreText: '5,0 / 10',
-      complaintsText: '23 reclamações recebidas · 8 resolvidas · 3 voltariam',
-      x: 80,
-      y: 155,
+      scoreText: '8,6 / 10',
+      complaintsText: '1 reclamação recebida · 0 resolvidas · 0 voltariam',
+      x: 855,
+      y: 68,
     },
+  ] : [
     {
       id: '2026-05',
       monthShort: 'Mai',
@@ -140,7 +127,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '4,3 / 10',
       complaintsText: '13 reclamações recebidas · 5 resolvidas · 1 voltariam',
-      x: 230,
+      x: 80,
       y: 190,
     },
     {
@@ -153,7 +140,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '5,0 / 10',
       complaintsText: '16 reclamações recebidas · 10 resolvidas · 9 voltariam',
-      x: 390,
+      x: 230,
       y: 155,
     },
     {
@@ -166,7 +153,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '6,2 / 10',
       complaintsText: '22 reclamações recebidas · 14 resolvidas · 14 voltariam',
-      x: 550,
+      x: 390,
       y: 120,
     },
     {
@@ -179,7 +166,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '6,8 / 10',
       complaintsText: '22 reclamações recebidas · 11 resolvidas · 9 voltariam',
-      x: 710,
+      x: 550,
       y: 95,
     },
     {
@@ -192,8 +179,21 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '7,3 / 10',
       complaintsText: '24 reclamações recebidas · 15 resolvidas · 13 voltariam',
-      x: 855,
+      x: 710,
       y: 75,
+    },
+    {
+      id: '2026-10',
+      monthShort: 'Out',
+      monthFull: 'Outubro / 2026',
+      reputationType: 'boa',
+      reputationLabel: 'Boa',
+      reputationColorText: 'text-[#2563EB]',
+      reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
+      scoreText: '7,6 / 10',
+      complaintsText: '15 reclamações recebidas · 5 resolvidas · 4 voltariam',
+      x: 855,
+      y: 68,
     },
   ];
 
@@ -214,8 +214,8 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
 
   // Traçado exato da linha curva conectando os pontos
   const curvePath = isNovare
-    ? "M 80 190 C 140 190, 175 190, 230 190 C 285 190, 335 65, 390 65 C 445 65, 495 65, 550 65 C 605 65, 655 65, 710 65 C 765 65, 805 62, 855 60"
-    : "M 80 155 C 140 165, 175 190, 230 190 C 285 190, 335 165, 390 155 C 445 145, 495 130, 550 120 C 605 110, 655 102, 710 95 C 765 88, 805 78, 855 75";
+    ? "M 80 190 C 140 190, 175 65, 230 65 C 285 65, 335 65, 390 65 C 445 65, 495 65, 550 65 C 605 65, 655 62, 710 60 C 765 60, 805 65, 855 68"
+    : "M 80 190 C 140 180, 175 165, 230 155 C 285 145, 335 130, 390 120 C 445 110, 495 102, 550 95 C 605 88, 655 80, 710 75 C 765 72, 805 70, 855 68";
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
@@ -281,8 +281,8 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
                       className="cursor-pointer select-none"
                       onClick={() => setSelectedMonthId(p.id)}
                     >
-                      {/* Halo decorativo no ponto de Setembro (mês atual apurado na imagem de referência) */}
-                      {p.id === '2026-09' && (
+                      {/* Halo decorativo no ponto de Outubro (mês atual apurado) */}
+                      {p.id === '2026-10' && (
                         <circle
                           cx={p.x}
                           cy={p.y}
@@ -295,7 +295,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
                       )}
 
                       {/* Anel de seleção suave quando o usuário seleciona qualquer outro mês */}
-                      {isSelected && p.id !== '2026-09' && (
+                      {isSelected && p.id !== '2026-10' && (
                         <circle
                           cx={p.x}
                           cy={p.y}

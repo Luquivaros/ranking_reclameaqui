@@ -81,7 +81,21 @@ export async function getReportData(companyId: string = 'nexus'): Promise<{ data
     }
 
     if (data) {
-      return { data: fromReportDbRow(data, fallback), fromDb: true, error: null };
+      const dbConfig = fromReportDbRow(data, fallback);
+      // Se o fallback local possui meses mais recentes ou período atualizado (ex: Outubro 2026),
+      // sincronizamos o banco automaticamente para garantir os dados mais recentes.
+      const dbLatestMonth = dbConfig.monthlyHistory[0]?.id || '';
+      const fallbackLatestMonth = fallback.monthlyHistory[0]?.id || '';
+      if (fallbackLatestMonth > dbLatestMonth || dbConfig.semester.analyzedPeriod !== fallback.semester.analyzedPeriod) {
+        try {
+          const updatedRow = toReportDbRow(fallback, targetId);
+          await supabase.from('reports').upsert({ ...updatedRow, created_at: data.created_at || Date.now() }, { onConflict: 'id' });
+        } catch (syncErr) {
+          console.warn('Aviso ao sincronizar atualização automática no Supabase:', syncErr);
+        }
+        return { data: fallback, fromDb: true, error: null };
+      }
+      return { data: dbConfig, fromDb: true, error: null };
     }
 
     // Se o registro não existe no banco, tenta persistir o padrão da empresa

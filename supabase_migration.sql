@@ -85,45 +85,60 @@ INSERT INTO reports (
   'Nexus Soluções Financeiras',
   '12.345.678/0001-90',
   'Serviços ao Consumidor',
-  '30 de Setembro de 2026',
+  '31 de Outubro de 2026',
   'Lucas Eduardo',
   '{
     "reputationTier": "Boa",
-    "reputationScore": 7.3,
-    "analyzedPeriod": "01/04/2026 a 30/09/2026 (6 meses)",
-    "receivedComplaints": 119,
-    "answeredComplaints": 119,
-    "waitingAnswerComplaints": 0,
-    "evaluatedComplaints": 83,
-    "resolvedComplaints": 62,
-    "unresolvedComplaints": 21,
-    "unevaluatedComplaints": 36,
-    "wouldDoBusinessAgainRate": 59.0,
-    "averageConsumerScore": 6.41,
-    "averageResponseTime": "3 dias e 20 horas"
+    "reputationScore": 7.6,
+    "analyzedPeriod": "01/05/2026 a 31/10/2026 (6 meses)",
+    "receivedComplaints": 111,
+    "answeredComplaints": 108,
+    "waitingAnswerComplaints": 3,
+    "evaluatedComplaints": 78,
+    "resolvedComplaints": 59,
+    "unresolvedComplaints": 19,
+    "unevaluatedComplaints": 33,
+    "wouldDoBusinessAgainRate": 64.1,
+    "averageConsumerScore": 7.17,
+    "averageResponseTime": "4 dias e 4 horas"
   }'::jsonb,
   '{
-    "id": "2026-09",
-    "monthLabel": "Setembro / 2026",
-    "shortLabel": "Set/26",
-    "totalComplaints": 24,
-    "receivedComplaints": 24,
-    "answeredComplaints": 24,
-    "unevaluatedComplaints": 3,
-    "unresolvedComplaints": 6,
-    "resolvedComplaints": 15,
-    "evaluatedComplaints": 21,
-    "wouldDoBusinessAgainCount": 13,
-    "wouldNotDoBusinessAgainCount": 8,
+    "id": "2026-10",
+    "monthLabel": "Outubro / 2026",
+    "shortLabel": "Out/26",
+    "totalComplaints": 15,
+    "receivedComplaints": 15,
+    "answeredComplaints": 15,
+    "unevaluatedComplaints": 9,
+    "unresolvedComplaints": 1,
+    "resolvedComplaints": 5,
+    "evaluatedComplaints": 6,
+    "wouldDoBusinessAgainCount": 4,
+    "wouldNotDoBusinessAgainCount": 2,
     "scoreBreakdown": [
-      { "score": 10, "count": 13 },
-      { "score": 8, "count": 1 },
-      { "score": 5, "count": 1 },
-      { "score": 1, "count": 1 },
-      { "score": 0, "count": 5 }
+      { "score": 10, "count": 4 },
+      { "score": 5, "count": 2 }
     ]
   }'::jsonb,
   '[
+    {
+      "id": "2026-10",
+      "monthLabel": "Outubro / 2026",
+      "shortLabel": "Out/26",
+      "totalComplaints": 15,
+      "receivedComplaints": 15,
+      "answeredComplaints": 15,
+      "unevaluatedComplaints": 9,
+      "unresolvedComplaints": 1,
+      "resolvedComplaints": 5,
+      "evaluatedComplaints": 6,
+      "wouldDoBusinessAgainCount": 4,
+      "wouldNotDoBusinessAgainCount": 2,
+      "scoreBreakdown": [
+        { "score": 10, "count": 4 },
+        { "score": 5, "count": 2 }
+      ]
+    },
     {
       "id": "2026-09",
       "monthLabel": "Setembro / 2026",
@@ -304,8 +319,8 @@ INSERT INTO reports (
     }
   ]'::jsonb,
   22,
-  1791244800000,
-  1791244800000
+  1793404800000,
+  1793404800000
 ) ON CONFLICT (id) DO UPDATE SET
   company_name = EXCLUDED.company_name,
   cnpj = EXCLUDED.cnpj,

@@ -5,9 +5,14 @@ import { ShieldCheck, CheckCircle2, RotateCcw, Star, MessageSquare } from 'lucid
 export function HeroHeader({ data }: { data: ReportConfig }) {
   const sem = data.semester;
   const isHighTier = sem.reputationScore >= 8.0;
+  const answerRate = sem.receivedComplaints > 0
+    ? ((sem.answeredComplaints / sem.receivedComplaints) * 100).toFixed(1).replace('.', ',')
+    : '0';
   const solutionRate = sem.evaluatedComplaints > 0 
     ? ((sem.resolvedComplaints / sem.evaluatedComplaints) * 100).toFixed(1).replace('.', ',') 
     : '0';
+  const diffToLower = (sem.reputationScore - (isHighTier ? 8.0 : 7.0)).toFixed(1);
+  const diffToHigher = ((isHighTier ? 10.0 : 8.0) - sem.reputationScore).toFixed(1);
 
   return (
     <section id="visao-geral" className="relative pt-8 sm:pt-12 pb-10 sm:pb-14 border-b border-black/[0.08] bg-white">
@@ -46,7 +51,7 @@ export function HeroHeader({ data }: { data: ReportConfig }) {
               </div>
 
               <p className="text-xs text-black/60 font-normal leading-relaxed pt-1">
-                Índice consolidado com 100% das demandas respondidas, {solutionRate}% de índice de resolução nos chamados avaliados e {sem.wouldDoBusinessAgainRate.toFixed(1).replace('.', ',')}% de intenção de novos negócios no período de 6 meses.
+                Índice consolidado com {answerRate}% das demandas respondidas, {solutionRate}% de índice de resolução nos chamados avaliados e {sem.wouldDoBusinessAgainRate.toFixed(1).replace('.', ',')}% de intenção de novos negócios no período de 6 meses.
               </p>
             </div>
 
@@ -60,7 +65,7 @@ export function HeroHeader({ data }: { data: ReportConfig }) {
                   <MessageSquare className="w-3.5 h-3.5 text-[#007636]" />
                 </div>
                 <span className="text-2xl sm:text-3xl font-bold text-black font-mono-numbers block">
-                  100%
+                  {answerRate}%
                 </span>
                 <span className="text-[11px] text-[#007636] font-semibold block">
                   {sem.answeredComplaints} de {sem.receivedComplaints}
@@ -135,15 +140,15 @@ export function HeroHeader({ data }: { data: ReportConfig }) {
                         className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-xs"
                       />
                       <span className="text-sm sm:text-base font-bold text-[#2563EB] font-mono-numbers mt-1.5 tracking-tight">
-                        -0.9
+                        -{diffToLower}
                       </span>
                     </div>
 
-                    {/* Col 5: Ótimo (8.9) - Destaque Atual */}
+                    {/* Col 5: Ótimo - Destaque Atual */}
                     <div className="relative flex flex-col items-center justify-end pb-1.5 bg-gradient-to-t from-emerald-100/70 via-emerald-50/40 to-transparent rounded-t-2xl pt-3">
                       <img
                         src="/image/otimo.png"
-                        alt="Ótimo - Reputação Atual 8.9"
+                        alt="Ótimo - Reputação Atual"
                         className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-md scale-105"
                       />
                       <span className="text-2xl sm:text-3xl font-extrabold text-[#16A34A] font-mono-numbers mt-1 tracking-tight">
@@ -159,16 +164,16 @@ export function HeroHeader({ data }: { data: ReportConfig }) {
                         className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-xs"
                       />
                       <span className="text-sm sm:text-base font-bold text-[#84CC16] font-mono-numbers mt-1.5 tracking-tight">
-                        +1.1
+                        +{diffToHigher}
                       </span>
                     </div>
                   </>
                 ) : (
                   <>
-                    {/* Para notas < 8.0 (ex: Nexus 7.3) */}
+                    {/* Para notas < 8.0 (ex: Nexus 7.6) */}
                     <div />
                     <div />
-                    {/* Col 3: Regular (-0.4) */}
+                    {/* Col 3: Regular */}
                     <div className="flex flex-col items-center justify-end pb-1.5">
                       <img
                         src="/image/regular.png"
@@ -176,15 +181,15 @@ export function HeroHeader({ data }: { data: ReportConfig }) {
                         className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-xs"
                       />
                       <span className="text-sm sm:text-base font-bold text-[#D97706] font-mono-numbers mt-1.5 tracking-tight">
-                        -0.4
+                        -{diffToLower}
                       </span>
                     </div>
 
-                    {/* Col 4: Bom (7.3) - Situação Atual com Destaque Azul Sutil */}
+                    {/* Col 4: Bom - Situação Atual com Destaque Azul Sutil */}
                     <div className="relative flex flex-col items-center justify-end pb-1.5 bg-gradient-to-t from-blue-100/70 via-blue-50/40 to-transparent rounded-t-2xl pt-3">
                       <img
                         src="/image/bom.png"
-                        alt="Bom - Reputação Atual 7.3"
+                        alt="Bom - Reputação Atual"
                         className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-md scale-105"
                       />
                       <span className="text-2xl sm:text-3xl font-extrabold text-[#1D4ED8] font-mono-numbers mt-1 tracking-tight">
@@ -192,7 +197,7 @@ export function HeroHeader({ data }: { data: ReportConfig }) {
                       </span>
                     </div>
 
-                    {/* Col 5: Ótimo (+0.7) */}
+                    {/* Col 5: Ótimo */}
                     <div className="flex flex-col items-center justify-end pb-1.5">
                       <img
                         src="/image/otimo.png"
@@ -200,7 +205,7 @@ export function HeroHeader({ data }: { data: ReportConfig }) {
                         className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-xs"
                       />
                       <span className="text-sm sm:text-base font-bold text-[#16A34A] font-mono-numbers mt-1.5 tracking-tight">
-                        +0.7
+                        +{diffToHigher}
                       </span>
                     </div>
                     <div />

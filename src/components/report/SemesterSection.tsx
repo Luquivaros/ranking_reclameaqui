@@ -19,7 +19,9 @@ export function SemesterSection({ data }: { data: ReportConfig }) {
   const sem = data.semester;
   const answerRate = ((sem.answeredComplaints / (sem.receivedComplaints || 1)) * 100).toFixed(1);
   const evaluationRate = ((sem.evaluatedComplaints / (sem.receivedComplaints || 1)) * 100).toFixed(1);
-  const resolvedRateOnEvaluated = 74.7; // Official: 74,7% das 83 avaliadas
+  const resolvedRateOnEvaluated = sem.evaluatedComplaints > 0
+    ? (sem.resolvedComplaints / sem.evaluatedComplaints) * 100
+    : 0;
 
   return (
     <section id="semestral" className="py-10 sm:py-16 border-b border-black/[0.08] bg-white">
@@ -109,7 +111,9 @@ export function SemesterSection({ data }: { data: ReportConfig }) {
                 ({answerRate.replace('.', ',')}%)
               </span>
             </div>
-            <span className="text-xs text-[#007636] font-medium">100% de cobertura e respostas enviadas</span>
+            <span className="text-xs text-[#007636] font-medium">
+              {answerRate.replace('.', ',')}% de cobertura e respostas enviadas
+            </span>
           </div>
 
           {/* 5. Reclamações Aguardando Resposta */}
@@ -126,7 +130,9 @@ export function SemesterSection({ data }: { data: ReportConfig }) {
               </span>
               <span className="text-xs text-black/50">pendências</span>
             </div>
-            <span className="text-xs text-[#007636] font-medium">Fila zerada no Reclame AQUI</span>
+            <span className="text-xs text-[#007636] font-medium">
+              {sem.waitingAnswerComplaints === 0 ? 'Fila zerada no Reclame AQUI' : 'Em andamento na ouvidoria'}
+            </span>
           </div>
 
           {/* 6. Reclamações Avaliadas */}
