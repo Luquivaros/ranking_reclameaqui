@@ -82,11 +82,17 @@ export async function getReportData(companyId: string = 'nexus'): Promise<{ data
 
     if (data) {
       const dbConfig = fromReportDbRow(data, fallback);
-      // Se o fallback local possui meses mais recentes ou período atualizado (ex: Outubro 2026),
-      // sincronizamos o banco automaticamente para garantir os dados mais recentes.
+      // Se o fallback local possui meses mais recentes, período atualizado ou divergência de métricas/histórico,
+      // sincronizamos o banco automaticamente para garantir os dados oficiais mais recentes.
       const dbLatestMonth = dbConfig.monthlyHistory[0]?.id || '';
       const fallbackLatestMonth = fallback.monthlyHistory[0]?.id || '';
-      if (fallbackLatestMonth > dbLatestMonth || dbConfig.semester.analyzedPeriod !== fallback.semester.analyzedPeriod) {
+      const needsSync =
+        fallbackLatestMonth > dbLatestMonth ||
+        dbConfig.semester.analyzedPeriod !== fallback.semester.analyzedPeriod ||
+        dbConfig.semester.reputationScore !== fallback.semester.reputationScore ||
+        dbConfig.monthlyHistory.length < fallback.monthlyHistory.length;
+
+      if (needsSync) {
         try {
           const updatedRow = toReportDbRow(fallback, targetId);
           await supabase.from('reports').upsert({ ...updatedRow, created_at: data.created_at || Date.now() }, { onConflict: 'id' });
