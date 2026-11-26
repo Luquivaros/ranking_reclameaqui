@@ -29,14 +29,14 @@ import { supabase } from "../../lib/supabase"
 
 // Mapeamento de logos oficiais para empresas (especialmente do pódio)
 export const OFFICIAL_COMPANY_LOGOS: Record<string, string> = {
-  'comp-1': '/image/novare.webp',
+  'comp-1': '/image/novare_preto.png',
   'comp-3': '/image/platino.webp',
-  'comp-7': '/image/nexus.webp',
+  'comp-7': '/image/nexus_preto.png',
   'comp-9': '/image/absoluta.png',
   'comp-11': '/image/atitude.png',
-  'Novare Assessoria Administrativa': '/image/novare.webp',
+  'Novare Assessoria Administrativa': '/image/novare_preto.png',
   'Platino Soluções': '/image/platino.webp',
-  'Nexus Soluções Financeiras': '/image/nexus.webp',
+  'Nexus Soluções Financeiras': '/image/nexus_preto.png',
   'Absoluta Assessoria Empresarial E Serviços Administrativos': '/image/absoluta.png',
   'Absoluta Assessoria Empresarial': '/image/absoluta.png',
   'Atitude Soluções Financeiras': '/image/atitude.png',

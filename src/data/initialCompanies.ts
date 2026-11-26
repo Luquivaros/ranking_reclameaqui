@@ -27,7 +27,7 @@ const RAW_COMPANIES: RawCompanyData[] = [
     category: 'Assessoria Administrativa',
     handle: '@novareassessoria',
     solutionRate: 94,
-    avatarUrl: '/image/novare.webp',
+    avatarUrl: '/image/novare_preto.png',
     avatarBg: 'bg-white text-slate-800 border-slate-200',
   },
   {
@@ -85,7 +85,7 @@ const RAW_COMPANIES: RawCompanyData[] = [
     category: 'Soluções Financeiras',
     handle: '@nexussolucoes',
     solutionRate: 83,
-    avatarUrl: '/image/nexus.webp',
+    avatarUrl: '/image/nexus_preto.png',
     avatarBg: 'bg-white text-slate-800 border-slate-200',
   },
   {
