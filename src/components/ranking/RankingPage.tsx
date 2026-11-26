@@ -32,9 +32,14 @@ export const OFFICIAL_COMPANY_LOGOS: Record<string, string> = {
   'comp-1': '/image/novare.webp',
   'comp-3': '/image/platino.webp',
   'comp-7': '/image/nexus.webp',
+  'comp-9': '/image/absoluta.png',
+  'comp-11': '/image/atitude.png',
   'Novare Assessoria Administrativa': '/image/novare.webp',
   'Platino Soluções': '/image/platino.webp',
   'Nexus Soluções Financeiras': '/image/nexus.webp',
+  'Absoluta Assessoria Empresarial E Serviços Administrativos': '/image/absoluta.png',
+  'Absoluta Assessoria Empresarial': '/image/absoluta.png',
+  'Atitude Soluções Financeiras': '/image/atitude.png',
 }
 
 // ── Helpers de conversão snake_case ↔ camelCase ──────────────────────────────
@@ -127,6 +132,19 @@ export function RankingPage({ onNavigateToReport }: RankingPageProps) {
 
         if (data && data.length > 0) {
           setCompanies(data.map(fromDbRow))
+
+          // Sincronizar logos oficiais no Supabase para persistir permanentemente no banco
+          for (const row of data) {
+            const official = OFFICIAL_COMPANY_LOGOS[row.id] || OFFICIAL_COMPANY_LOGOS[row.name]
+            if (official && row.avatar_url !== official) {
+              supabase
+                .from('companies')
+                .update({ avatar_url: official, avatar_bg: 'bg-white text-slate-800 border-slate-200' })
+                .eq('id', row.id)
+                .then(() => {})
+                .catch((e) => console.warn('Sync avatar erro:', e))
+            }
+          }
         } else {
           // Banco vazio → popular com dados iniciais
           const rows = INITIAL_COMPANIES.map(toDbRow)
@@ -410,7 +428,9 @@ export function RankingPage({ onNavigateToReport }: RankingPageProps) {
                 <img
                   src={selectedCompany.avatarUrl}
                   alt={selectedCompany.name}
-                  className="w-full h-full object-cover rounded-full"
+                  className={`w-full h-full rounded-full ${
+                    selectedCompany.avatarBg?.includes("bg-white") ? "object-contain p-0.5" : "object-cover"
+                  }`}
                 />
               ) : (
                 selectedCompany.initials || selectedCompany.name.slice(0, 2).toUpperCase()

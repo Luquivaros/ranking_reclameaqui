@@ -132,7 +132,10 @@ export function LeaderboardRankings({
                     <img
                       src={item.avatar}
                       alt={item.name}
-                      className="w-full h-full object-cover"
+                      className={cn(
+                        "w-full h-full",
+                        item.avatarBg?.includes("bg-white") ? "object-contain p-1" : "object-cover"
+                      )}
                       referrerPolicy="no-referrer"
                       onError={(e) => {
                         e.currentTarget.style.display = "none"

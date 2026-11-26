@@ -105,6 +105,8 @@ const RAW_COMPANIES: RawCompanyData[] = [
     category: 'Serviços Administrativos',
     handle: '@absolutaassessoria',
     solutionRate: 82,
+    avatarUrl: '/image/absoluta.png',
+    avatarBg: 'bg-white text-slate-800 border-slate-200',
   },
   {
     name: 'Really Assessoria Revisional',
@@ -123,6 +125,8 @@ const RAW_COMPANIES: RawCompanyData[] = [
     category: 'Soluções Financeiras',
     handle: '@atitudesolucoes',
     solutionRate: 76,
+    avatarUrl: '/image/atitude.png',
+    avatarBg: 'bg-white text-slate-800 border-slate-200',
   },
   {
     name: 'Dakal Solucoes Financeira',
