@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ReportConfig } from '../../types/report';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 
@@ -32,25 +32,16 @@ interface MonthDataPoint {
 }
 
 export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
-  const [isExpanded, setIsExpanded] = useState(true);
-  const [selectedMonthId, setSelectedMonthId] = useState<string>('2026-10');
-
   const isNovare = data.companyName.toLowerCase().includes('novare');
+  const latestMonthId = '2026-11';
+  const [isExpanded, setIsExpanded] = useState(true);
+  const [selectedMonthId, setSelectedMonthId] = useState<string>(latestMonthId);
+
+  useEffect(() => {
+    setSelectedMonthId(latestMonthId);
+  }, [latestMonthId]);
 
   const points: MonthDataPoint[] = isNovare ? [
-    {
-      id: '2026-05',
-      monthShort: 'Mai',
-      monthFull: 'Maio / 2026',
-      reputationType: 'sem_reputacao',
-      reputationLabel: 'Sem reputação',
-      reputationColorText: 'text-slate-500',
-      reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
-      scoreText: 'Sem reputação',
-      complaintsText: '2 reclamações recebidas · 1 resolvida · 0 voltariam',
-      x: 80,
-      y: 190,
-    },
     {
       id: '2026-06',
       monthShort: 'Jun',
@@ -61,7 +52,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '8,8 / 10',
       complaintsText: '8 reclamações recebidas · 7 resolvidas · 7 voltariam',
-      x: 230,
+      x: 80,
       y: 65,
     },
     {
@@ -74,7 +65,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '8,8 / 10',
       complaintsText: '3 reclamações recebidas · 2 resolvidas · 2 voltariam',
-      x: 390,
+      x: 230,
       y: 65,
     },
     {
@@ -87,7 +78,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '8,8 / 10',
       complaintsText: '4 reclamações recebidas · 2 resolvidas · 2 voltariam',
-      x: 550,
+      x: 390,
       y: 65,
     },
     {
@@ -100,7 +91,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '8,9 / 10',
       complaintsText: '7 reclamações recebidas · 6 resolvidas · 4 voltariam',
-      x: 710,
+      x: 550,
       y: 60,
     },
     {
@@ -113,23 +104,23 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '8,6 / 10',
       complaintsText: '1 reclamação recebida · 0 resolvidas · 0 voltariam',
-      x: 855,
+      x: 710,
       y: 68,
     },
-  ] : [
     {
-      id: '2026-05',
-      monthShort: 'Mai',
-      monthFull: 'Maio / 2026',
-      reputationType: 'nao_recomendada',
-      reputationLabel: 'Não recomendada',
-      reputationColorText: 'text-[#9333EA]',
+      id: '2026-11',
+      monthShort: 'Nov',
+      monthFull: 'Novembro / 2026',
+      reputationType: 'otimo',
+      reputationLabel: 'Ótimo',
+      reputationColorText: 'text-[#16A34A]',
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
-      scoreText: '4,3 / 10',
-      complaintsText: '13 reclamações recebidas · 5 resolvidas · 1 voltariam',
-      x: 80,
-      y: 190,
+      scoreText: '9,3 / 10',
+      complaintsText: '5 reclamações recebidas · 5 resolvidas · 5 voltariam',
+      x: 855,
+      y: 48,
     },
+  ] : [
     {
       id: '2026-06',
       monthShort: 'Jun',
@@ -140,7 +131,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '5,0 / 10',
       complaintsText: '16 reclamações recebidas · 10 resolvidas · 9 voltariam',
-      x: 230,
+      x: 80,
       y: 155,
     },
     {
@@ -153,8 +144,8 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '6,2 / 10',
       complaintsText: '22 reclamações recebidas · 14 resolvidas · 14 voltariam',
-      x: 390,
-      y: 120,
+      x: 230,
+      y: 125,
     },
     {
       id: '2026-08',
@@ -166,8 +157,8 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '6,8 / 10',
       complaintsText: '22 reclamações recebidas · 11 resolvidas · 9 voltariam',
-      x: 550,
-      y: 95,
+      x: 390,
+      y: 105,
     },
     {
       id: '2026-09',
@@ -179,8 +170,8 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '7,3 / 10',
       complaintsText: '24 reclamações recebidas · 15 resolvidas · 13 voltariam',
-      x: 710,
-      y: 75,
+      x: 550,
+      y: 88,
     },
     {
       id: '2026-10',
@@ -192,8 +183,21 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
       reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
       scoreText: '7,6 / 10',
       complaintsText: '15 reclamações recebidas · 5 resolvidas · 4 voltariam',
+      x: 710,
+      y: 78,
+    },
+    {
+      id: '2026-11',
+      monthShort: 'Nov',
+      monthFull: 'Novembro / 2026',
+      reputationType: 'otimo',
+      reputationLabel: 'Ótimo',
+      reputationColorText: 'text-[#16A34A]',
+      reputationBadgeBg: 'bg-[#90B823]/15 text-[#2E4A05] border border-[#90B823]/35',
+      scoreText: '8,1 / 10',
+      complaintsText: '10 reclamações recebidas · 5 resolvidas · 5 voltariam',
       x: 855,
-      y: 68,
+      y: 60,
     },
   ];
 
@@ -214,8 +218,8 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
 
   // Traçado exato da linha curva conectando os pontos
   const curvePath = isNovare
-    ? "M 80 190 C 140 190, 175 65, 230 65 C 285 65, 335 65, 390 65 C 445 65, 495 65, 550 65 C 605 65, 655 62, 710 60 C 765 60, 805 65, 855 68"
-    : "M 80 190 C 140 180, 175 165, 230 155 C 285 145, 335 130, 390 120 C 445 110, 495 102, 550 95 C 605 88, 655 80, 710 75 C 765 72, 805 70, 855 68";
+    ? "M 80 65 C 140 65, 175 65, 230 65 C 285 65, 335 65, 390 65 C 445 65, 495 62, 550 60 C 605 60, 655 68, 710 68 C 765 68, 805 52, 855 48"
+    : "M 80 155 C 140 143, 175 133, 230 125 C 285 117, 335 111, 390 105 C 445 98, 495 92, 550 88 C 605 84, 655 81, 710 78 C 765 73, 805 65, 855 60";
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
@@ -281,8 +285,8 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
                       className="cursor-pointer select-none"
                       onClick={() => setSelectedMonthId(p.id)}
                     >
-                      {/* Halo decorativo no ponto de Outubro (mês atual apurado) */}
-                      {p.id === '2026-10' && (
+                      {/* Halo decorativo no mês mais recente apurado */}
+                      {p.id === latestMonthId && (
                         <circle
                           cx={p.x}
                           cy={p.y}
@@ -295,7 +299,7 @@ export function SemesterEvolutionChart({ data }: { data: ReportConfig }) {
                       )}
 
                       {/* Anel de seleção suave quando o usuário seleciona qualquer outro mês */}
-                      {isSelected && p.id !== '2026-10' && (
+                      {isSelected && p.id !== latestMonthId && (
                         <circle
                           cx={p.x}
                           cy={p.y}

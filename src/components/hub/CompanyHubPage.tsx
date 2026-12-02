@@ -70,18 +70,18 @@ export function CompanyHubPage({ onSelectCompany, onNavigateToRanking }: Company
                   />
                 </div>
 
-                <div className="flex items-center gap-2 bg-[#007636]/10 border border-[#007636]/25 rounded-2xl px-3 py-1.5">
+                <div className="flex items-center gap-2 bg-[#16A34A]/10 border border-[#16A34A]/25 rounded-2xl px-3 py-1.5">
                   <img
-                    src="/image/bom.png"
-                    alt="Bom"
+                    src="/image/otimo.png"
+                    alt="Ótimo"
                     className="w-6 h-6 object-contain"
                   />
                   <div className="text-right">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#007636] block leading-none">
-                      Reputação Boa
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#16A34A] block leading-none">
+                      Reputação Ótimo
                     </span>
-                    <span className="text-sm font-extrabold text-[#007636] font-mono-numbers">
-                      7.6 / 10
+                    <span className="text-sm font-extrabold text-[#16A34A] font-mono-numbers">
+                      8.1 / 10
                     </span>
                   </div>
                 </div>
@@ -101,19 +101,19 @@ export function CompanyHubPage({ onSelectCompany, onNavigateToRanking }: Company
               <div className="grid grid-cols-2 gap-2.5 pt-2">
                 <div className="bg-[#FAFAFA] rounded-xl p-3 border border-black/[0.05]">
                   <span className="text-[10px] uppercase font-semibold text-black/50 block">Reclamações</span>
-                  <span className="text-base sm:text-lg font-bold text-black font-mono-numbers">111 recebidas</span>
+                  <span className="text-base sm:text-lg font-bold text-black font-mono-numbers">108 recebidas</span>
                 </div>
                 <div className="bg-[#FAFAFA] rounded-xl p-3 border border-black/[0.05]">
                   <span className="text-[10px] uppercase font-semibold text-black/50 block">Taxa de Resposta</span>
-                  <span className="text-base sm:text-lg font-bold text-[#007636] font-mono-numbers">97,3%</span>
+                  <span className="text-base sm:text-lg font-bold text-[#007636] font-mono-numbers">100%</span>
                 </div>
                 <div className="bg-[#FAFAFA] rounded-xl p-3 border border-black/[0.05]">
                   <span className="text-[10px] uppercase font-semibold text-black/50 block">Índice Solução</span>
-                  <span className="text-base sm:text-lg font-bold text-black font-mono-numbers">75,6%</span>
+                  <span className="text-base sm:text-lg font-bold text-[#16A34A] font-mono-numbers">77,9%</span>
                 </div>
                 <div className="bg-[#FAFAFA] rounded-xl p-3 border border-black/[0.05]">
                   <span className="text-[10px] uppercase font-semibold text-black/50 block">Voltariam Negócio</span>
-                  <span className="text-base sm:text-lg font-bold text-black font-mono-numbers">64,1%</span>
+                  <span className="text-base sm:text-lg font-bold text-black font-mono-numbers">70,1%</span>
                 </div>
               </div>
             </div>
@@ -158,7 +158,7 @@ export function CompanyHubPage({ onSelectCompany, onNavigateToRanking }: Company
                       Reputação Ótimo
                     </span>
                     <span className="text-sm font-extrabold text-[#16A34A] font-mono-numbers">
-                      8.6 / 10
+                      9.3 / 10
                     </span>
                   </div>
                 </div>
@@ -178,19 +178,19 @@ export function CompanyHubPage({ onSelectCompany, onNavigateToRanking }: Company
               <div className="grid grid-cols-2 gap-2.5 pt-2">
                 <div className="bg-[#FAFAFA] rounded-xl p-3 border border-black/[0.05]">
                   <span className="text-[10px] uppercase font-semibold text-black/50 block">Reclamações</span>
-                  <span className="text-base sm:text-lg font-bold text-black font-mono-numbers">28 recebidas</span>
+                  <span className="text-base sm:text-lg font-bold text-black font-mono-numbers">30 recebidas</span>
                 </div>
                 <div className="bg-[#FAFAFA] rounded-xl p-3 border border-black/[0.05]">
                   <span className="text-[10px] uppercase font-semibold text-black/50 block">Taxa de Resposta</span>
-                  <span className="text-base sm:text-lg font-bold text-[#007636] font-mono-numbers">96,4%</span>
+                  <span className="text-base sm:text-lg font-bold text-[#007636] font-mono-numbers">100%</span>
                 </div>
                 <div className="bg-[#FAFAFA] rounded-xl p-3 border border-black/[0.05]">
                   <span className="text-[10px] uppercase font-semibold text-black/50 block">Índice Solução</span>
-                  <span className="text-base sm:text-lg font-bold text-[#16A34A] font-mono-numbers">87,5%</span>
+                  <span className="text-base sm:text-lg font-bold text-[#16A34A] font-mono-numbers">92,6%</span>
                 </div>
                 <div className="bg-[#FAFAFA] rounded-xl p-3 border border-black/[0.05]">
                   <span className="text-[10px] uppercase font-semibold text-black/50 block">Voltariam Negócio</span>
-                  <span className="text-base sm:text-lg font-bold text-black font-mono-numbers">75,0%</span>
+                  <span className="text-base sm:text-lg font-bold text-black font-mono-numbers">85,2%</span>
                 </div>
               </div>
             </div>

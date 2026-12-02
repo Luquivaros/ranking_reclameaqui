@@ -90,7 +90,8 @@ export async function getReportData(companyId: string = 'nexus'): Promise<{ data
         fallbackLatestMonth > dbLatestMonth ||
         dbConfig.semester.analyzedPeriod !== fallback.semester.analyzedPeriod ||
         dbConfig.semester.reputationScore !== fallback.semester.reputationScore ||
-        dbConfig.monthlyHistory.length < fallback.monthlyHistory.length;
+        dbConfig.monthlyHistory.length < fallback.monthlyHistory.length ||
+        dbConfig.totalReasonsCount !== fallback.totalReasonsCount;
 
       if (needsSync) {
         try {

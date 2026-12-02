@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ReportConfig, MonthlyData } from '../../types/report';
 import { 
   MessageSquare, 
@@ -14,7 +14,12 @@ import {
 
 export function MonthlySection({ data }: { data: ReportConfig }) {
   const history = data.monthlyHistory || [data.monthly];
-  const [selectedMonthId, setSelectedMonthId] = useState<string>(history[0]?.id || "2026-09");
+  const latestMonthId = history[0]?.id || "2026-11";
+  const [selectedMonthId, setSelectedMonthId] = useState<string>(latestMonthId);
+
+  useEffect(() => {
+    setSelectedMonthId(latestMonthId);
+  }, [data.companyId, latestMonthId]);
 
   const currentMonthIndex = history.findIndex(m => m.id === selectedMonthId);
   const activeMonth: MonthlyData = history[currentMonthIndex >= 0 ? currentMonthIndex : 0] || data.monthly;

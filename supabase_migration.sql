@@ -85,42 +85,58 @@ INSERT INTO reports (
   'Nexus Soluções Financeiras',
   '12.345.678/0001-90',
   'Serviços ao Consumidor',
-  '31 de Outubro de 2026',
+  '30 de Novembro de 2026',
   'Lucas Eduardo',
   '{
-    "reputationTier": "Boa",
-    "reputationScore": 7.6,
-    "analyzedPeriod": "01/05/2026 a 31/10/2026 (6 meses)",
-    "receivedComplaints": 111,
+    "reputationTier": "Ótimo",
+    "reputationScore": 8.1,
+    "analyzedPeriod": "01/06/2026 a 30/11/2026 (6 meses)",
+    "receivedComplaints": 108,
     "answeredComplaints": 108,
-    "waitingAnswerComplaints": 3,
-    "evaluatedComplaints": 78,
-    "resolvedComplaints": 59,
-    "unresolvedComplaints": 19,
-    "unevaluatedComplaints": 33,
-    "wouldDoBusinessAgainRate": 64.1,
-    "averageConsumerScore": 7.17,
-    "averageResponseTime": "4 dias e 4 horas"
+    "waitingAnswerComplaints": 0,
+    "evaluatedComplaints": 77,
+    "resolvedComplaints": 60,
+    "unresolvedComplaints": 17,
+    "unevaluatedComplaints": 31,
+    "wouldDoBusinessAgainRate": 70.1,
+    "averageConsumerScore": 7.79,
+    "averageResponseTime": "5 dias e 3 horas"
   }'::jsonb,
   '{
-    "id": "2026-10",
-    "monthLabel": "Outubro / 2026",
-    "shortLabel": "Out/26",
-    "totalComplaints": 15,
-    "receivedComplaints": 15,
-    "answeredComplaints": 15,
-    "unevaluatedComplaints": 9,
-    "unresolvedComplaints": 1,
+    "id": "2026-11",
+    "monthLabel": "Novembro / 2026",
+    "shortLabel": "Nov/26",
+    "totalComplaints": 10,
+    "receivedComplaints": 10,
+    "answeredComplaints": 10,
+    "unevaluatedComplaints": 5,
+    "unresolvedComplaints": 0,
     "resolvedComplaints": 5,
-    "evaluatedComplaints": 6,
-    "wouldDoBusinessAgainCount": 4,
-    "wouldNotDoBusinessAgainCount": 2,
+    "evaluatedComplaints": 5,
+    "wouldDoBusinessAgainCount": 5,
+    "wouldNotDoBusinessAgainCount": 0,
     "scoreBreakdown": [
-      { "score": 10, "count": 4 },
-      { "score": 5, "count": 2 }
+      { "score": 10, "count": 5 }
     ]
   }'::jsonb,
   '[
+    {
+      "id": "2026-11",
+      "monthLabel": "Novembro / 2026",
+      "shortLabel": "Nov/26",
+      "totalComplaints": 10,
+      "receivedComplaints": 10,
+      "answeredComplaints": 10,
+      "unevaluatedComplaints": 5,
+      "unresolvedComplaints": 0,
+      "resolvedComplaints": 5,
+      "evaluatedComplaints": 5,
+      "wouldDoBusinessAgainCount": 5,
+      "wouldNotDoBusinessAgainCount": 0,
+      "scoreBreakdown": [
+        { "score": 10, "count": 5 }
+      ]
+    },
     {
       "id": "2026-10",
       "monthLabel": "Outubro / 2026",
@@ -279,48 +295,48 @@ INSERT INTO reports (
   '[
     {
       "id": "1",
-      "reason": "Cobrança indevida",
-      "count": 7,
-      "percentage": 31.82,
-      "percentageFormatted": "31,82%",
+      "reason": "Problemas financeiros (reembolso, estorno e valores pagos)",
+      "count": 4,
+      "percentage": 40,
+      "percentageFormatted": "40,00%",
       "department": "Financeiro / Cobrança"
     },
     {
       "id": "2",
-      "reason": "Ligações excessivas",
-      "count": 6,
-      "percentage": 27.27,
-      "percentageFormatted": "27,27%",
-      "department": "Telemarketing / Contato"
-    },
-    {
-      "id": "3",
-      "reason": "Cancelamento",
-      "count": 4,
-      "percentage": 18.18,
-      "percentageFormatted": "18,18%",
-      "department": "Retenção / Contratos"
-    },
-    {
-      "id": "4",
-      "reason": "Atendimento",
-      "count": 4,
-      "percentage": 18.18,
-      "percentageFormatted": "18,18%",
+      "reason": "Atendimento e comunicação",
+      "count": 2,
+      "percentage": 20,
+      "percentageFormatted": "20,00%",
       "department": "Suporte / Operações"
     },
     {
-      "id": "5",
-      "reason": "Prejuízo financeiro",
+      "id": "3",
+      "reason": "Problemas com financiamento e redução de parcelas",
+      "count": 2,
+      "percentage": 20,
+      "percentageFormatted": "20,00%",
+      "department": "Contratos / Negociação"
+    },
+    {
+      "id": "4",
+      "reason": "Cobrança de taxas e documentos",
       "count": 1,
-      "percentage": 4.55,
-      "percentageFormatted": "4,55%",
-      "department": "Jurídico / Sinistro"
+      "percentage": 10,
+      "percentageFormatted": "10,00%",
+      "department": "Financeiro / Documentação"
+    },
+    {
+      "id": "5",
+      "reason": "Ligações insistentes / solicitação de remoção de dados",
+      "count": 1,
+      "percentage": 10,
+      "percentageFormatted": "10,00%",
+      "department": "Telemarketing / Contato"
     }
   ]'::jsonb,
-  22,
-  1793404800000,
-  1793404800000
+  10,
+  1796083200000,
+  1796083200000
 ) ON CONFLICT (id) DO UPDATE SET
   company_name = EXCLUDED.company_name,
   cnpj = EXCLUDED.cnpj,
